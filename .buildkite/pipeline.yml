@@ -2,9 +2,9 @@ steps:
   - command: "go test -v ."
     label: ":llama: Tests"
 
-  - command: "go build ."
+  - command: "thv list -a"
     plugins:
-      - equinixmetal-buildkite/trivy#v1.20.0:
-          exit-code: 1
-    label: ":buildkite: build"
+      - StacklokLabs/toolhive#v0.0.1:
+          server: "fetch"  # Server from ToolHive registry
+    label: ":buildkite: thv list"
 
